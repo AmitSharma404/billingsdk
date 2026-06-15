@@ -121,7 +121,7 @@ const CodeExample = ({
         </Badge>
         <CodeBlockTabs
           defaultValue="npm"
-          className="w-full bg-black/20 p-2 backdrop-blur-lg"
+          className="w-full bg-black/20 p-2 backdrop-blur-lg relative"
         >
           <CodeBlockTabsList className="w-full">
             <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
@@ -131,12 +131,12 @@ const CodeExample = ({
 
           <CodeBlockTab value="npm" className="w-full p-2">
             <CodeBlock
-              className="max-w-full bg-black/20 backdrop-blur-lg md:max-w-md"
+              className="max-w-full bg-black/20 backdrop-blur-lg md:max-w-md overflow-hidden"
               code={example.commands.npm}
               language={example.language}
             >
-              <CodeBlockCopyButton />
             </CodeBlock>
+              <CodeBlockCopyButton className="absolute top-2 right-4" />
           </CodeBlockTab>
 
           <CodeBlockTab value="pnpm" className="w-full p-2">
@@ -145,8 +145,8 @@ const CodeExample = ({
               code={example.commands.pnpm}
               language={example.language}
             >
-              <CodeBlockCopyButton />
             </CodeBlock>
+              <CodeBlockCopyButton className="absolute top-2 right-4" />
           </CodeBlockTab>
 
           <CodeBlockTab value="bun" className="w-full p-2">
@@ -155,8 +155,8 @@ const CodeExample = ({
               code={example.commands.bun}
               language={example.language}
             >
-              <CodeBlockCopyButton />
             </CodeBlock>
+              <CodeBlockCopyButton className="absolute top-2 right-4" />
           </CodeBlockTab>
         </CodeBlockTabs>
       </div>
@@ -172,12 +172,12 @@ const CodeExample = ({
         {example.title}
       </Badge>
       <CodeBlock
-        className="max-w-full bg-black/50 backdrop-blur-lg md:max-w-md"
+        className="max-w-full bg-black/50 backdrop-blur-lg md:max-w-md pt-5"
         showLineNumbers
         code={example.code!}
         language={example.language}
       >
-        <CodeBlockCopyButton />
+        <CodeBlockCopyButton className="absolute -top-6 -right-1" />
       </CodeBlock>
     </div>
   );
